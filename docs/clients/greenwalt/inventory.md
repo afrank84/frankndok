@@ -1,3 +1,7 @@
+---
+slug: /projects/greenwalt/inventory
+---
+
 # Tech & Gear
 “As an Amazon Associate I earn from qualifying purchases.”
 
