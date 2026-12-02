@@ -4,7 +4,7 @@ title: Monthly Photo Upload Guide
 description: How Rest Assured Repairs and Services uploads monthly sewing machine photos from iPhone and Android.
 ---
 
-Rest Assured Repairs and Services uses these pictures to create 12 social media posts each month. Follow this guide to upload pictures from your iPhone or Android phone.
+Rest Assured Repairs and Services uses these pictures to create 12 social media posts each month. Follow this guide to upload pictures from your iPhone or Android phone. The phone screenshots show the Google Drive app on Android. Buttons may look slightly different on iPhone.
 
 ## Monthly photo requirements
 
@@ -54,6 +54,8 @@ Open the app and sign in with the Google account that was given access to the sh
 
 You can also open the original shared folder link sent to you.
 
+![Google Drive on Android with the shared Rest Assured client folder circled](/img/rest-assured/android-shared-folder.webp)
+
 ![Google Drive desktop view highlighting Client - Rest Assured Repairs and Services](/img/rest-assured/shared-folder.webp)
 
 ## Step 4: Select the correct year and month
@@ -62,6 +64,10 @@ Inside the client folder, open the correct year and month. For example, for Dece
 
 1. Open **2026**.
 2. Open **12 - December**.
+
+![Google Drive on Android with the 2026 folder circled](/img/rest-assured/android-year-folder.webp)
+
+![Google Drive on Android with the 12 - December folder circled](/img/rest-assured/android-month-folder.webp)
 
 ![Google Drive desktop view showing the 11 - November and 12 - December folders](/img/rest-assured/monthly-folders.webp)
 
@@ -73,6 +79,10 @@ Always upload pictures into the correct monthly folder. You do not need to creat
 2. Tap **Upload** or **File upload**.
 3. Select **Photos and Videos** if that option appears.
 4. If your phone asks for permission to access your pictures, allow access to the pictures you want to upload.
+
+![Google Drive on Android with the plus button circled at the bottom right](/img/rest-assured/android-add-button.webp)
+
+![Google Drive on Android with Upload circled in the plus menu](/img/rest-assured/android-upload-button.webp)
 
 ## Step 6: Select your pictures
 
