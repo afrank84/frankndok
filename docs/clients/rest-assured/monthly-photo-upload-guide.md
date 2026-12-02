@@ -1,4 +1,5 @@
 ---
+slug: /rest-assured/monthly-photo-upload-guide
 title: Monthly Photo Upload Guide
 description: How Rest Assured Repairs and Services uploads monthly sewing machine photos from iPhone and Android.
 ---
