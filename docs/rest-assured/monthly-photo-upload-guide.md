@@ -16,14 +16,22 @@ Rest Assured Repairs and Services uses these pictures to create 12 social media 
 
 ## Step 1: Take three pictures of each sewing machine
 
+These illustrative photos show what to frame for each shot.
+
 ### Picture 1: Before (close-up)
 Take a close-up of the area before beginning the repair or service. Show lint, dust, worn parts, or the area requiring attention.
+
+![Close-up of lint around the sewing machine bobbin compartment before cleaning](/img/rest-assured/sewing-machine-before.webp)
 
 ### Picture 2: After (close-up)
 Take a close-up of the same area after completing the work. Use the same angle whenever possible.
 
+![Close-up of the same bobbin compartment from the same angle after cleaning](/img/rest-assured/sewing-machine-after.webp)
+
 ### Picture 3: Full sewing machine
 Take a picture showing the entire sewing machine after the work is completed. Make the brand and model visible whenever possible.
+
+![The full sewing machine after cleaning, with its base, controls, and handwheel in frame](/img/rest-assured/sewing-machine-full-machine.webp)
 
 Use good lighting, keep pictures in focus, avoid clutter and customer information, and do not apply filters.
 
