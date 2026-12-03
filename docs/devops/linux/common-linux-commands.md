@@ -1,10 +1,10 @@
 ---
 title: Common Linux Commands
-description: A beginner's guide to navigating, searching, and troubleshooting from the Linux terminal, with a hands-on Bash exercise.
+description: A beginner's reference for navigating, searching, and troubleshooting from the Linux terminal.
 tags: [linux]
 ---
 
-Open a terminal and use this guide to find files, inspect their contents, and answer basic questions about your Linux system. The examples assume Bash on Linux. The practice session uses files you create in a temporary directory and requires no administrator access.
+Open a terminal and use this guide to find files, inspect their contents, and answer basic questions about your Linux system. The examples assume Bash on Linux. Replace sample paths with paths on your system when adapting a command.
 
 ## Navigate directories
 
@@ -18,61 +18,54 @@ Open a terminal and use this guide to find files, inspect their contents, and an
 
 An absolute path starts at `/`, as in `/etc/os-release`. A relative path starts from your current directory, as in `reports/today.txt`. Quote paths that contain spaces, such as `cd "Project Notes"`.
 
-## Edit, search, and copy practice files
-
-Paste the first block into Bash to start a practice session. Keep using the same terminal for the remaining blocks. If either setup command prints an error, stop before running the file commands.
+## Create, copy, and rename files
 
 ```bash
-practice_dir=$(mktemp -d) && cd "$practice_dir"
+mkdir reports
+touch notes.txt
+cp -i notes.txt notes-backup.txt
+mv -i notes-backup.txt archived-notes.txt
 ```
 
-Create two files inside a directory called `logs`:
+`mkdir` creates a directory. `touch` creates an empty file or updates the timestamps on an existing file. `cp` copies a file, and `mv` moves or renames it. For both commands, `-i` prompts before overwriting an existing destination.
+
+Use `rm -i archived-notes.txt` to prompt before removing a file. `rm` typically bypasses the desktop trash. Use `rmdir reports` to remove an empty directory.
+
+## Read and search text
 
 ```bash
-mkdir logs
-printf '%s\n' 'INFO started' 'ERROR disk full' 'INFO finished' > logs/app.log
-touch logs/notes.txt
+cat app.log
+less app.log
+head -n 5 app.log
+tail -n 5 app.log
+grep -n 'ERROR' app.log
+find . -type f -name '*.log'
 ```
 
-`mkdir` creates a directory, and `touch` creates an empty file or updates an existing file's timestamps. The shell operator `>` writes output to a file and replaces any existing contents. Use `>>` to append.
+- `cat` prints the whole file. `less` lets you scroll through it. Press `q` to exit.
+- `head -n 5` and `tail -n 5` show the first and last five lines.
+- `grep -n` prints each matching line with its line number. For example, `2:ERROR disk full` shows a match on line 2.
+- `find` searches beneath the current directory (`.`). `-type f` limits results to regular files. Quoting `'*.log'` lets `find` match the pattern in each directory it visits.
+
+## Use pipes and redirection
 
 ```bash
-cat logs/app.log
-head -n 1 logs/app.log
-tail -n 1 logs/app.log
-grep -n 'ERROR' logs/app.log
-find logs -type f -name '*.log'
+grep 'ERROR' app.log | wc -l
+grep 'ERROR' app.log > errors.log
+grep 'WARNING' app.log >> errors.log
 ```
 
-- `cat` prints the whole file. For longer files, use `less logs/app.log` and press `q` to quit.
-- `head` and `tail` show the first and last lines. With `-n 1`, they show one line each.
-- `grep -n` prints matching lines with line numbers. Here it prints `2:ERROR disk full`.
-- `find` searches under `logs`. Here `-type f` limits the results to regular files and `-name '*.log'` matches filenames ending in `.log`. The quotes pass the pattern to `find` so it can check each directory it visits.
+The pipe (`|`) sends the matching lines to `wc -l` for counting. The `>` operator writes output to a file and replaces any existing contents. The `>>` operator appends output. Both operators create the destination file if it is missing.
 
-A pipe (`|`) sends the output of one command into the next. Count the matching lines by piping `grep` into `wc -l`:
+## Inspect and change permissions
 
 ```bash
-grep 'ERROR' logs/app.log | wc -l
+id
+ls -l notes.txt
+chmod u=rw,go= notes.txt
 ```
 
-The result is `1`. To copy, rename, and protect the log copy:
-
-```bash
-cp -i logs/app.log logs/app-copy.log
-mv -i logs/app-copy.log logs/archive.log
-chmod u=rw,go= logs/archive.log
-ls -l logs/archive.log
-```
-
-`cp` copies the file, and `mv` renames it in place here. The `-i` option prompts if the destination already exists. The `chmod` example grants the owner read and write permissions and clears permissions for the group and others. The permission field starts with `-rw-------`. Use `id` to see your user ID and group memberships.
-
-To clean up, run the following commands and answer each removal prompt. `rm` typically bypasses the desktop trash. `rmdir` removes only empty directories, so any files you added will prevent the corresponding directory from being removed.
-
-```bash
-rm -i logs/app.log logs/archive.log logs/notes.txt
-rmdir logs
-cd "$practice_dir" && cd .. && rmdir "$practice_dir"
-```
+`id` displays your user ID and group memberships. `ls -l` shows a file's permissions and ownership. The `chmod` example grants the owner read and write permissions and clears permissions for the group and others. Afterward, `ls -l notes.txt` shows permissions starting with `-rw-------`.
 
 ## Check system resources
 
