@@ -13,24 +13,6 @@ export default function BlogPhotoGallery({albums}) {
     photos.map((photo) => ({...photo, date, caption})),
   );
 
-  return () => preference.removeEventListener('change', update);
-  }, []);
-
-  useEffect(() => {
-    if (!rotating) return undefined;
-    const timer = window.setInterval(() => {
-      setPage((current) => (current + 1) % pageCount);
-    }, rotationDelay);
-    return () => window.clearInterval(timer);
-  }, [pageCount, rotating]);
-
-  function move(direction) {
-    setPage((current) => (current + direction + pageCount) % pageCount);
-  }
-
-  const first = page * photosPerPage;
-  const visible = photos.slice(first, first + photosPerPage);
-
   return (
     <section className={styles.gallery} aria-labelledby={headingId}>
       <h2 id={headingId}>Photos from the month</h2>
