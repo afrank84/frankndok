@@ -2,7 +2,7 @@ import React from 'react';
 import {useBlogPost} from '@docusaurus/plugin-content-blog/client';
 import OriginalContent from '@theme-original/BlogPostItem/Content';
 import months from '@generated/instagram-photos/default/months.json';
-import BlogPhotoCarousel from '@site/src/components/BlogPhotoCarousel';
+import BlogPhotoGallery from '@site/src/components/BlogPhotoGallery';
 
 export default function BlogPostContent(props) {
   const {isBlogPostPage, metadata} = useBlogPost();
@@ -12,7 +12,7 @@ export default function BlogPostContent(props) {
   return (
     <>
       <OriginalContent {...props} />
-      {albums && <BlogPhotoCarousel key={month} albums={albums} />}
+      {albums && <BlogPhotoGallery key={month} albums={albums} />}
     </>
   );
 }
