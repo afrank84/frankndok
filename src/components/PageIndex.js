@@ -2,12 +2,18 @@ import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import Layout from '@theme/Layout';
 
+const parentLinkStyle = {color: 'inherit', fontWeight: 'bold'};
+
 function PageList({items}) {
   return (
     <ul>
       {items.map(({title, href, children}) => (
         <li key={href ?? title}>
-          {href ? <Link to={href}>{title}</Link> : <strong>{title}</strong>}
+          {href ? (
+            <Link to={href} style={children?.length ? parentLinkStyle : undefined}>
+              {title}
+            </Link>
+          ) : <strong>{title}</strong>}
           {children?.length > 0 && <PageList items={children} />}
         </li>
       ))}
