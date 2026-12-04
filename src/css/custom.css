@@ -28,3 +28,25 @@
   --ifm-color-primary-lightest: #4fddbf;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+@media (min-width: 997px) {
+  /* Let the blog content use the width left by its sidebars. */
+  .blog-wrapper .main-wrapper > .container {
+    max-width: none;
+    padding-inline: clamp(1.5rem, 2vw, 2.5rem);
+  }
+
+  .blog-wrapper .main-wrapper > .container > .row > aside.col--3 {
+    --ifm-col-width: clamp(13rem, 17vw, 17rem);
+  }
+
+  .blog-wrapper .main-wrapper > .container > .row > main.col--7 {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .blog-wrapper .main-wrapper > .container > .row > .col--2 {
+    --ifm-col-width: clamp(8.5rem, 11vw, 11rem);
+  }
+}
