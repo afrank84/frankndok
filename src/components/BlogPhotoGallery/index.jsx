@@ -8,16 +8,22 @@ export default function BlogPhotoGallery({albums}) {
   const dialogTitleId = useId();
   const dialog = useRef(null);
   const opener = useRef(null);
-  const [selected, setSelected] = useState(null);
+  const [selectedIndex, setSelectedIndex] = useState(null);
   const photos = albums.flatMap(({date, caption, photos}) =>
     photos.map((photo) => ({...photo, date, caption})),
   );
+
+  const selected = photos[selectedIndex];
+
+  function movePhoto(direction) {
+    setSelectedIndex((index) => Math.max(0, Math.min(index + direction, photos.length - 1)));
+  }
 
   return (
     <section className={styles.gallery} aria-labelledby={headingId}>
       <h2 id={headingId}>Photos from the month</h2>
       <div className={styles.grid}>
-        {photos.map(({file, folder, date, caption}, index) => (
+        {photos.map(({file, folder, date}, index) => (
           <a
             key={folder + '/' + file}
             href={baseUrl + folder + '/' + file}
@@ -26,7 +32,7 @@ export default function BlogPhotoGallery({albums}) {
               if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
               event.preventDefault();
               opener.current = event.currentTarget;
-              setSelected({src: event.currentTarget.href, date, caption});
+              setSelectedIndex(index);
               dialog.current.showModal();
             }}>
             <img src={baseUrl + folder + '/thumbs/' + file + '.webp'} alt="" loading="lazy" />
@@ -38,8 +44,13 @@ export default function BlogPhotoGallery({albums}) {
         className={styles.viewer}
         aria-labelledby={dialogTitleId}
         onClose={() => {
-          setSelected(null);
+          setSelectedIndex(null);
           opener.current?.focus();
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          movePhoto(event.key === 'ArrowLeft' ? -1 : 1);
         }}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current.close();
@@ -51,7 +62,24 @@ export default function BlogPhotoGallery({albums}) {
           </div>
           {selected && (
             <>
-              <img src={selected.src} alt={`Instagram photo from ${selected.date}`} />
+              {photos.length > 1 && (
+                <div className={styles.viewerNavigation}>
+                  <button type="button" aria-disabled={selectedIndex === 0} onClick={() => movePhoto(-1)}>
+                    Previous
+                  </button>
+                  <span aria-live="polite">Photo {selectedIndex + 1} of {photos.length}</span>
+                  <button
+                    type="button"
+                    aria-disabled={selectedIndex === photos.length - 1}
+                    onClick={() => movePhoto(1)}>
+                    Next
+                  </button>
+                </div>
+              )}
+              <img
+                src={baseUrl + selected.folder + '/' + selected.file}
+                alt={`Instagram photo from ${selected.date}`}
+              />
               {selected.caption && <p>{selected.caption}</p>}
             </>
           )}

@@ -4,7 +4,7 @@ authors: [frank]
 tags: [life, ministry, technology]
 ---
 
-November went by quickly between trips, Thanksgiving, and a greenhouse build.
+November took us to Arkansas for a 100th birthday party and put us back on the road to Kentucky by the end of the month. In between, we wore custom Pilgrim outfits for Thanksgiving and had a bonfire with the church youth group. We also squeezed in some work on our fishing game and got the greenhouse nearly finished, with just the door and shelving left.
 
 <!-- truncate -->
 
