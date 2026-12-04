@@ -2,19 +2,25 @@ import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import Layout from '@theme/Layout';
 
-const parentLinkStyle = {color: 'inherit', fontWeight: 'bold'};
+function CategoryHeading({level, title, href}) {
+  return (
+    <Heading as={`h${level}`} className="margin-bottom--sm">
+      {href ? <Link to={href} style={{color: 'inherit'}}>{title}</Link> : title}
+    </Heading>
+  );
+}
 
-function PageList({items}) {
+function PageList({items, categoryLevel = 4}) {
   return (
     <ul>
-      {items.map(({title, href, children}) => (
+      {items.map(({title, href, children}) => children?.length ? (
+        <li key={href ?? title} className="margin-top--md" style={{listStyleType: 'none'}}>
+          <CategoryHeading level={categoryLevel} title={title} href={href} />
+          <PageList items={children} categoryLevel={Math.min(categoryLevel + 1, 6)} />
+        </li>
+      ) : (
         <li key={href ?? title}>
-          {href ? (
-            <Link to={href} style={children?.length ? parentLinkStyle : undefined}>
-              {title}
-            </Link>
-          ) : <strong>{title}</strong>}
-          {children?.length > 0 && <PageList items={children} />}
+          {href ? <Link to={href}>{title}</Link> : title}
         </li>
       ))}
     </ul>
@@ -22,6 +28,9 @@ function PageList({items}) {
 }
 
 export default function PageIndex({pageIndex}) {
+  const standaloneDocs = pageIndex.docs.filter(({children}) => !children?.length);
+  const categories = pageIndex.docs.filter(({children}) => children?.length);
+
   return (
     <Layout title="Page Index" description="Browse the documentation, blog posts, and pages on Frank-n-Dok.">
       <main className="container margin-vert--lg">
@@ -35,7 +44,13 @@ export default function PageIndex({pageIndex}) {
         </nav>
 
         <Heading as="h2" id="documentation">Documentation</Heading>
-        <PageList items={pageIndex.docs} />
+        {standaloneDocs.length > 0 && <PageList items={standaloneDocs} />}
+        {categories.map(({title, href, children}) => (
+          <section key={href ?? title} className="margin-vert--lg">
+            <CategoryHeading level={3} title={title} href={href} />
+            <PageList items={children} />
+          </section>
+        ))}
 
         <Heading as="h2" id="blog-posts">Blog posts</Heading>
         <PageList items={pageIndex.posts} />
