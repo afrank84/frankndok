@@ -29,6 +29,11 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
+.blog-wrapper main article .markdown {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
 @media (min-width: 997px) {
   /* Let the blog content use the width left by its sidebars. */
   .blog-wrapper .main-wrapper > .container {
@@ -37,7 +42,12 @@
   }
 
   .blog-wrapper .main-wrapper > .container > .row > aside.col--3 {
-    --ifm-col-width: clamp(13rem, 17vw, 17rem);
+    --ifm-col-width: clamp(14rem, 19vw, 19rem);
+  }
+
+  .blog-wrapper .main-wrapper > .container > .row > aside .clean-list {
+    font-size: 1.125rem;
+    line-height: 1.45;
   }
 
   .blog-wrapper .main-wrapper > .container > .row > main.col--7 {
@@ -48,5 +58,9 @@
 
   .blog-wrapper .main-wrapper > .container > .row > .col--2 {
     --ifm-col-width: clamp(8.5rem, 11vw, 11rem);
+  }
+
+  .blog-wrapper .main-wrapper > .container > .row > .col--2 .table-of-contents {
+    font-size: 1rem;
   }
 }
