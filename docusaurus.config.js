@@ -73,6 +73,8 @@ const config = {
     ],
   ],
 
+  plugins: ['./plugins/page-index'],
+
   themes: [
     [
       '@easyops-cn/docusaurus-search-local',
@@ -104,6 +106,7 @@ const config = {
             label: 'Documentation',
           },
           {to: '/blog', label: 'Blog', position: 'left'},
+          {to: '/page-index', label: 'Page Index', position: 'left'},
           {
             label: 'Contact',
             position: 'left',
