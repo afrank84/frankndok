@@ -4,7 +4,7 @@ authors: [frank]
 tags: [life, ministry, technology]
 ---
 
-After returning home from our family road trip, October was a month of getting back into our normal routine.
+After weeks on the road, it was good to be home and back at church. I got back to working with the ninth-grade boys in youth group, our daughter was singing in the girls’ choir, and soccer kept us busy. Between games, we spent a good chunk of October coding and refining our fishing game, *Cast One More*.
 
 <!-- truncate -->
 
