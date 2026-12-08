@@ -26,4 +26,4 @@ A spreadsheet can start with these columns:
 
 If a vulnerability appears in KEV and affects an internet-facing system you operate, prioritize it using both facts. Confirm applicability in the vendor advisory, then verify the installed version or mitigation after the change.
 
-See [Cyber Security Acronyms Explained](../fundamentals/acronyms-explained.md) for how CVE, CVSS, CWE, and KEV fit together.
+See the [CVE guide](../fundamentals/cve.md) for reading vulnerability records and the [CVSS guide](../fundamentals/cvss.md) for interpreting severity scores.
