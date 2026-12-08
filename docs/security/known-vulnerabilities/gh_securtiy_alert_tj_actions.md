@@ -1,3 +1,7 @@
+---
+slug: /security/gh_securtiy_alert_tj_actions
+---
+
 # GH Security Alert: tj-actions/changed-files
 ---
 ## 🚨 GitHub Action Security Alert: `tj-actions/changed-files` Compromised – What You Need to Do 🚨

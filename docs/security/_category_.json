@@ -1,7 +1,8 @@
 {
-  "label": "Security",
+  "label": "Cyber Security",
   "link": {
     "type": "generated-index",
-    "description": "Security related stuff"
+    "slug": "/category/security",
+    "description": "Security fundamentals, known vulnerabilities, and practical guides."
   }
 }

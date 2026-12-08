@@ -3,7 +3,7 @@ sidebar_position: 2
 ---
 # Security Acronyms
 
-All of these are technology related:
+Select a linked acronym to open its dedicated guide.
 
 | ACRONYM | DEFINITION |
 |---------|------------|
@@ -68,8 +68,8 @@ All of these are technology related:
 | CSU     | Channel Service Unit |
 | CTM     | Counter-Mode |
 | CTO     | Chief Technology Officer |
-| CVE     | Common Vulnerabilities and Exposures |
-| CVSS    | Common Vulnerability Scoring System |
+| [CVE](../../security/fundamentals/cve.md) | Common Vulnerabilities and Exposures |
+| [CVSS](../../security/fundamentals/cvss.md) | Common Vulnerability Scoring System |
 | CYOD    | Choose Your Own Device |
 | DAC     | Discretionary Access Control |
 | DBA     | Database Administrator |
@@ -172,7 +172,7 @@ All of these are technology related:
 | MD5     | Message Digest 5 |
 | MDF     | Main Distribution Frame |
 | MDM     | Mobile Device Management |
-| MFA     | Multifactor Authentication |
+| [MFA](../../security/fundamentals/mfa.md) | Multifactor Authentication |
 | MFD     | Multifunction Device |
 | MFP     | Multifunction Printer |
 | ML      | Machine Learning |
