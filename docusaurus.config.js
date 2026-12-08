@@ -38,7 +38,7 @@ const config = {
   },
 
   staticDirectories: ['static', photoStaticDirectory],
-  plugins: [instagramPhotos],
+  plugins: [instagramPhotos, './plugins/page-index'],
 
   presets: [
     [
@@ -76,8 +76,6 @@ const config = {
       }),
     ],
   ],
-
-  plugins: ['./plugins/page-index'],
 
   themes: [
     [
