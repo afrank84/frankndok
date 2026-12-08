@@ -3,6 +3,8 @@ sidebar_position: 2
 ---
 # Security Acronyms
 
+For practical examples of how these terms are used, see [Cyber Security Acronyms Explained](../../security/fundamentals/acronyms-explained.md).
+
 All of these are technology related:
 
 | ACRONYM | DEFINITION |

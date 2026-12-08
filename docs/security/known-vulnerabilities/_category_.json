@@ -1,0 +1,7 @@
+{
+  "label": "Known Vulnerabilities",
+  "link": {
+    "type": "generated-index",
+    "description": "Security advisories and resources for tracking and prioritizing fixes."
+  }
+}
